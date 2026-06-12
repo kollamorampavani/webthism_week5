@@ -11,6 +11,7 @@ const Navbar = () => {
         <div className="nav-links">
           <Link to="/">Restaurants</Link>
           <Link to="/dashboard">Dashboard</Link>
+          <Link to="/admin" style={{ color: '#fcd34d' }}>Admin</Link>
         </div>
       </div>
     </nav>

@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import api from '../services/api';
 
 const RestaurantMenu = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [restaurant, setRestaurant] = useState(null);
   const [menus, setMenus] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,16 +39,17 @@ const RestaurantMenu = () => {
       tomorrow.setDate(tomorrow.getDate() + 1);
       const dateStr = tomorrow.toISOString().split('T')[0];
       
-      await api.post('/reservations', {
+      const response = await api.post('/reservations', {
         user_id: SIMULATED_USER_ID,
         restaurant_id: id,
         reservation_date: dateStr,
         reservation_time: '19:00',
         guests_count: 2
       });
-      setBookingMessage('Success! Table booked for tomorrow at 7:00 PM.');
+      // Navigate to checkout with the newly created pending reservation ID
+      navigate(`/checkout/${response.data.id}`);
     } catch (err) {
-      setBookingMessage('Failed to book table. Please try again.');
+      setBookingMessage('Failed to initiate booking. Please try again.');
     }
   };
 
@@ -60,8 +62,8 @@ const RestaurantMenu = () => {
         <h1>{restaurant.name}</h1>
         <p>{restaurant.description}</p>
         <div style={{ marginTop: '2rem' }}>
-          <button className="btn" onClick={handleBookTable}>Book a Table (2 Guests, Tomorrow 7 PM)</button>
-          {bookingMessage && <p style={{ marginTop: '1rem', color: bookingMessage.includes('Success') ? '#10b981' : '#ef4444' }}>{bookingMessage}</p>}
+          <button className="btn" onClick={handleBookTable}>Book a Table ($10 Fee)</button>
+          {bookingMessage && <p style={{ marginTop: '1rem', color: '#ef4444' }}>{bookingMessage}</p>}
         </div>
       </div>
 

@@ -16,11 +16,13 @@ const pool = require('./config/db');
 const restaurantRoutes = require('./routes/restaurants');
 const menuRoutes = require('./routes/menus');
 const reservationRoutes = require('./routes/reservations');
+const paymentRoutes = require('./routes/payments');
 
 // Use Routes
 app.use('/api/restaurants', restaurantRoutes);
 app.use('/api/menus', menuRoutes);
 app.use('/api/reservations', reservationRoutes);
+app.use('/api/payments', paymentRoutes);
 
 // Basic Route
 app.get('/', (req, res) => {
